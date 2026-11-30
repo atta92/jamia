@@ -38,10 +38,16 @@
                     </div>
                 @endif
 
+                <div class="home-hifz__actions">
                 <a href="{{ route('hifz.show') }}" class="home-hifz__cta">
                     <span>{{ $cta }}</span>
                     @include('partials.icons.chevron-start')
                 </a>
+                <a href="{{ route('admission.create') }}" class="home-hifz__cta home-hifz__cta--alt">
+                    <span>داخلہ فارم</span>
+                    @include('partials.icons.chevron-start')
+                </a>
+                </div>
             </div>
 
             <div class="home-hifz__media" aria-hidden="true">

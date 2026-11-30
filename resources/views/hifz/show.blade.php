@@ -60,6 +60,7 @@
                 @endforelse
 
                 <div class="evlp-about__actions hifz-about__actions">
+                    <a href="{{ route('admission.create') }}" class="evlp-hero__btn evlp-hero__btn--solid">داخلہ فارم</a>
                     <a href="{{ route('contact') }}" class="evlp-hero__btn evlp-hero__btn--solid">{{ $contactCta }}</a>
                     <a href="{{ route('home') }}#hifz" class="evlp-about__back">
                         <span>صفحہ اول</span>

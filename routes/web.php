@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryController;
@@ -23,6 +24,10 @@ Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [PageController::class, 'storeContact'])->name('contact.store');
 Route::get('/hifz', HifzController::class)->name('hifz.show');
+Route::get('/admission', [AdmissionController::class, 'create'])->name('admission.create');
+Route::post('/admission', [AdmissionController::class, 'store'])
+    ->middleware('throttle:6,1')
+    ->name('admission.store');
 Route::get('/api/prayer-times', PrayerTimesController::class)->name('api.prayer-times');
 Route::get('/api/hadith/search', HadithSearchController::class)
     ->middleware('throttle:60,1')
