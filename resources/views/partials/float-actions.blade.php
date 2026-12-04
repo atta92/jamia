@@ -1,11 +1,5 @@
 @php
-    $waRaw = trim((string) ($site['muhtamim_whatsapp'] ?? $site['phone'] ?? ''));
-    $waHref = null;
-    if ($waRaw !== '') {
-        $waHref = str_starts_with($waRaw, 'http')
-            ? $waRaw
-            : 'https://wa.me/'.preg_replace('/\D+/', '', $waRaw);
-    }
+    $waHref = $site['whatsapp_url'] ?? \App\Models\SiteSetting::whatsappUrl($site['phone'] ?? null);
 
     $botBooks = \App\Models\HadithBook::query()
         ->visibleOnFrontend()

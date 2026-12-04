@@ -158,6 +158,31 @@ class SiteSetting extends Model
     }
 
     /**
+     * Build a wa.me link from a phone number or pass a full link through.
+     * Local Pakistani numbers (03xx…) are converted to international form (923xx…).
+     */
+    public static function whatsappUrl(?string $raw): ?string
+    {
+        $raw = trim((string) $raw);
+        if ($raw === '') {
+            return null;
+        }
+
+        if (str_starts_with($raw, 'http')) {
+            return $raw;
+        }
+
+        $digits = preg_replace('/\D+/', '', $raw);
+        if (str_starts_with($digits, '00')) {
+            $digits = substr($digits, 2);
+        } elseif (str_starts_with($digits, '0')) {
+            $digits = '92'.substr($digits, 1);
+        }
+
+        return $digits !== '' ? 'https://wa.me/'.$digits : null;
+    }
+
+    /**
      * Shape used by the public frontend (compatible with old config('site')).
      *
      * @return array<string, mixed>
@@ -205,6 +230,7 @@ class SiteSetting extends Model
             'blog_cta' => $this->blog_cta,
             'daily_hadith_id' => $this->daily_hadith_id,
             'phone' => $this->phone,
+            'whatsapp_url' => static::whatsappUrl($this->phone),
             'email' => $this->email,
             'address' => $this->address,
             'prayer' => [

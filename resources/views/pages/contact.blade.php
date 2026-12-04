@@ -11,7 +11,7 @@
         if ($address === '') {
             $address = trim(($site['location_label'] ?? '').'، '.($site['prayer']['city_ur'] ?? $site['prayer']['city'] ?? ''));
         }
-        $whatsapp = preg_replace('/\D+/', '', (string) ($site['muhtamim_whatsapp'] ?? $phone));
+        $whatsappUrl = \App\Models\SiteSetting::whatsappUrl($phone);
         $facebook = trim((string) ($site['muhtamim_facebook_url'] ?? ''));
         $mapsQuery = $address !== '' ? $address : (($site['prayer']['city'] ?? 'Chakwal').', Pakistan');
         $mapsEmbed = 'https://maps.google.com/maps?q='.rawurlencode($mapsQuery).'&z=14&output=embed';
@@ -127,8 +127,8 @@
                             @if ($email !== '')
                                 <a href="mailto:{{ $email }}" class="contact-details__btn">ای میل بھیجیں ↗</a>
                             @endif
-                            @if ($whatsapp)
-                                <a href="https://wa.me/{{ $whatsapp }}"
+                            @if ($whatsappUrl)
+                                <a href="{{ $whatsappUrl }}"
                                    target="_blank"
                                    rel="noopener noreferrer"
                                    class="contact-details__btn contact-details__btn--ghost">
@@ -137,7 +137,7 @@
                             @endif
                         </div>
 
-                        @if ($facebook !== '' || $whatsapp || $phone !== '')
+                        @if ($facebook !== '' || $whatsappUrl || $phone !== '')
                             <div class="contact-social">
                                 <p class="contact-social__label">ہمیں فالو کریں</p>
                                 <div class="contact-social__links">
@@ -152,8 +152,8 @@
                                             </svg>
                                         </a>
                                     @endif
-                                    @if ($whatsapp)
-                                        <a href="https://wa.me/{{ $whatsapp }}"
+                                    @if ($whatsappUrl)
+                                        <a href="{{ $whatsappUrl }}"
                                            target="_blank"
                                            rel="noopener noreferrer"
                                            class="contact-social__link"

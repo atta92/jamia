@@ -10,7 +10,7 @@
         ])));
     }
     $phoneHref = $phone !== '' ? 'tel:'.preg_replace('/\s+/', '', $phone) : null;
-    $whatsappHref = $phone !== '' ? 'https://wa.me/'.preg_replace('/\D+/', '', $phone) : null;
+    $whatsappHref = \App\Models\SiteSetting::whatsappUrl($phone);
 @endphp
 
 <footer id="contact" class="site-footer">
