@@ -10,6 +10,12 @@
         ->filter()
         ->values();
     $counters = $hifz->counters();
+    $toParagraphs = fn (?string $text) => collect(preg_split("/\r\n\r\n|\n\n|\r\r/", trim((string) $text)) ?: [])
+        ->map(fn ($p) => trim($p))
+        ->filter()
+        ->values();
+    $darsHeading = $hifz->dars_nizami_heading ?: 'شعبہ درس نظامی';
+    $darsParagraphs = $toParagraphs($hifz->dars_nizami_body ?: \App\Models\HifzSetting::defaultDarsNizamiBody());
     $aboutHeading = $hifz->about_heading ?: 'مدرسہ حفظ القرآن کے بارے میں';
     $activitiesHeading = $hifz->activities_heading ?: 'مدرسہ کی سرگرمیاں';
     $contactCta = $hifz->contact_cta_label ?: 'مزید معلومات کے لیے رابطہ';
@@ -50,15 +56,31 @@
 
     <section id="hifz-details" class="evlp-about">
         <div class="page-shell hifz-about">
-            <div class="evlp-about__copy hifz-about__copy">
-                <p class="evlp-about__kicker">{{ $aboutHeading }}</p>
+            <div class="hifz-about__grid">
+                <article class="hifz-about__card">
+                    <span class="hifz-about__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h6v18H6a2 2 0 0 0-2 2V5zM20 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 1 2 2V5z"/></svg>
+                    </span>
+                    <h2 class="hifz-about__title font-display">{{ $aboutHeading }}</h2>
+                    @forelse ($paragraphs as $paragraph)
+                        <p class="hifz-about__text font-urdu">{{ $paragraph }}</p>
+                    @empty
+                        <p class="hifz-about__text text-muted">تفصیلات جلد شامل کی جائیں گی۔</p>
+                    @endforelse
+                </article>
 
-                @forelse ($paragraphs as $paragraph)
-                    <p class="text-lg leading-loose text-ink font-urdu">{{ $paragraph }}</p>
-                @empty
-                    <p class="text-lg leading-loose text-muted">تفصیلات جلد شامل کی جائیں گی۔</p>
-                @endforelse
+                <article class="hifz-about__card">
+                    <span class="hifz-about__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5"/></svg>
+                    </span>
+                    <h2 class="hifz-about__title font-display">{{ $darsHeading }}</h2>
+                    @foreach ($darsParagraphs as $paragraph)
+                        <p class="hifz-about__text font-urdu">{{ $paragraph }}</p>
+                    @endforeach
+                </article>
+            </div>
 
+            <div class="hifz-about__copy">
                 <div class="evlp-about__actions hifz-about__actions">
                     <a href="{{ route('admission.create') }}" class="evlp-hero__btn evlp-hero__btn--solid">داخلہ فارم</a>
                     <a href="{{ route('contact') }}" class="evlp-hero__btn evlp-hero__btn--solid">{{ $contactCta }}</a>

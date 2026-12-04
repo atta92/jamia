@@ -1,13 +1,22 @@
 @extends('layouts.public')
 
-@section('title', 'داخلہ فارم شعبہ حفظ - '.($site['name'] ?? config('site.name')))
-@section('meta_description', 'دارالعلوم پیر شہانی کے شعبہ حفظ القرآن کے لیے آن لائن داخلہ فارم۔')
+@section('title', 'داخلہ فارم - '.($site['name'] ?? config('site.name')))
+@section('meta_description', 'دارالعلوم پیر شہانی میں حفظ القرآن اور درس نظامی کے لیے آن لائن داخلہ فارم۔')
+
+@php
+    $dept = old('department', 'hifz');
+    $firstActive = collect($darjat)->filter(fn ($d) => $d['active'])->keys()->first();
+    $deptMeta = [
+        'hifz' => ['desc' => 'ناظرہ و حفظِ قرآن کریم', 'icon' => 'M4 5a2 2 0 0 1 2-2h6v18H6a2 2 0 0 0-2 2V5zM20 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 1 2 2V5z'],
+        'dars_nizami' => ['desc' => 'عالم کورس — درجہ اولیٰ تا درجہ ثامنہ', 'icon' => 'M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5'],
+    ];
+@endphp
 
 @section('content')
     @include('partials.page-hero', [
-        'kicker' => 'شعبہ حفظ',
+        'kicker' => 'داخلہ',
         'title' => 'داخلہ فارم',
-        'lead' => 'مدرسہ حفظ القرآن میں داخلے کے لیے درج ذیل فارم مکمل کریں۔',
+        'lead' => 'حفظ القرآن یا درس نظامی میں داخلے کے لیے درج ذیل فارم مکمل کریں۔',
         'crumbs' => [
             ['label' => 'صفحہ اول', 'url' => route('home')],
             ['label' => 'مدرسہ حفظ القرآن', 'url' => route('hifz.show')],
@@ -37,7 +46,7 @@
 
                     <header class="adm-card__head">
                         <div>
-                            <h2 class="adm-card__title font-display">درخواست برائے داخلہ — شعبہ حفظ</h2>
+                            <h2 class="adm-card__title font-display">درخواست برائے داخلہ</h2>
                             <p class="adm-card__lead">تمام معلومات درست اور مکمل لکھیں۔ <em>*</em> والے خانے ضروری ہیں۔</p>
                         </div>
                         <span class="adm-card__badge">{{ now()->year }}</span>
@@ -98,10 +107,55 @@
                     <fieldset class="adm-group">
                         <legend class="adm-group__title"><span class="adm-group__num">۳</span> داخلہ کی تفصیل</legend>
 
-                        <div class="adm-field @error('class_requested') is-invalid @enderror">
+                        <div class="adm-field @error('department') is-invalid @enderror">
+                            <span class="adm-field__label">مطلوب داخلہ شعبہ <em>*</em></span>
+                            <div class="adm-choices" role="radiogroup">
+                                @foreach ($departments as $value => $label)
+                                    <label class="adm-choice">
+                                        <input type="radio" name="department" value="{{ $value }}" required data-dept @checked($dept === $value)>
+                                        <span class="adm-choice__icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $deptMeta[$value]['icon'] }}"/></svg>
+                                        </span>
+                                        <span class="adm-choice__text">
+                                            <strong>{{ $label }}</strong>
+                                            <small>{{ $deptMeta[$value]['desc'] }}</small>
+                                        </span>
+                                        <span class="adm-choice__check" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg>
+                                        </span>
+                                    </label>
+                                @endforeach
+                            </div>
+                            @error('department') <small class="adm-field__error">{{ $message }}</small> @enderror
+                        </div>
+
+                        {{-- Hifz: free-text class --}}
+                        <div class="adm-field @error('class_requested') is-invalid @enderror" data-dept-panel="hifz" @if ($dept !== 'hifz') hidden @endif>
                             <label for="adm-class">درجہ مطلوب داخلہ <em>*</em></label>
-                            <input id="adm-class" type="text" name="class_requested" value="{{ old('class_requested') }}" required maxlength="120" placeholder="مثلاً ناظرہ، حفظ، گردان">
+                            <input id="adm-class" type="text" name="class_requested" value="{{ old('class_requested') }}" required maxlength="120" placeholder="مثلاً ناظرہ، حفظ، گردان" @disabled($dept !== 'hifz')>
                             @error('class_requested') <small class="adm-field__error">{{ $message }}</small> @enderror
+                        </div>
+
+                        {{-- Dars-e-Nizami: darja picker --}}
+                        <div class="adm-field @error('darja') is-invalid @enderror" data-dept-panel="dars_nizami" @if ($dept !== 'dars_nizami') hidden @endif>
+                            <span class="adm-field__label">درجہ مطلوب داخلہ <em>*</em></span>
+                            <div class="adm-darjat" role="radiogroup">
+                                @foreach ($darjat as $key => $darja)
+                                    <label class="adm-darja {{ $darja['active'] ? '' : 'is-closed' }}">
+                                        <input type="radio" name="darja" value="{{ $key }}"
+                                            @if ($darja['active']) required @checked(old('darja', $firstActive) === $key) @endif
+                                            @disabled(! $darja['active'] || $dept !== 'dars_nizami')
+                                            data-darja-active="{{ $darja['active'] ? '1' : '0' }}">
+                                        <span class="adm-darja__num">{{ $loop->iteration }}</span>
+                                        <span class="adm-darja__label">{{ $darja['label'] }}</span>
+                                        @unless ($darja['active'])
+                                            <span class="adm-darja__tag">جلد</span>
+                                        @endunless
+                                    </label>
+                                @endforeach
+                            </div>
+                            <small class="adm-field__hint">فی الحال صرف درجہ اولیٰ میں داخلہ جاری ہے۔</small>
+                            @error('darja') <small class="adm-field__error">{{ $message }}</small> @enderror
                         </div>
                     </fieldset>
 
@@ -162,6 +216,22 @@
                     label.textContent = 'فارم جمع کریں';
                 });
             }
+
+            var deptRadios = document.querySelectorAll('[data-dept]');
+            var syncDept = function () {
+                var checked = document.querySelector('[data-dept]:checked');
+                var current = checked ? checked.value : 'hifz';
+                document.querySelectorAll('[data-dept-panel]').forEach(function (panel) {
+                    var on = panel.getAttribute('data-dept-panel') === current;
+                    panel.hidden = !on;
+                    panel.querySelectorAll('input').forEach(function (el) {
+                        // closed darjat stay disabled whatever the department
+                        el.disabled = !on || el.getAttribute('data-darja-active') === '0';
+                    });
+                });
+            };
+            deptRadios.forEach(function (r) { r.addEventListener('change', syncDept); });
+            syncDept();
 
             var cnic = document.getElementById('adm-cnic');
             if (cnic) {

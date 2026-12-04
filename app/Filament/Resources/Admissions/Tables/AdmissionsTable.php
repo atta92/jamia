@@ -29,6 +29,11 @@ class AdmissionsTable
                 TextColumn::make('father_name')
                     ->label('ولدیت')
                     ->searchable(),
+                TextColumn::make('department')
+                    ->label('شعبہ')
+                    ->formatStateUsing(fn (?string $state): string => Admission::departments()[$state] ?? (string) $state)
+                    ->badge()
+                    ->color(fn (?string $state): string => $state === Admission::DEPT_DARS_NIZAMI ? 'info' : 'success'),
                 TextColumn::make('class_requested')
                     ->label('درجہ')
                     ->toggleable(),
@@ -60,6 +65,9 @@ class AdmissionsTable
                     ->sortable(),
             ])
             ->filters([
+                SelectFilter::make('department')
+                    ->label('شعبہ')
+                    ->options(Admission::departments()),
                 SelectFilter::make('status')
                     ->options(Admission::statuses()),
             ])

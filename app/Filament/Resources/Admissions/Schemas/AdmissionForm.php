@@ -27,6 +27,7 @@ class AdmissionForm
                         TextInput::make('phone')->label('رابطہ نمبر')->maxLength(40),
                         TextInput::make('education')->label('تعلیم')->required()->maxLength(255),
                         Textarea::make('address')->label('پتہ')->rows(3)->required()->columnSpanFull(),
+                        Select::make('department')->label('شعبہ')->options(Admission::departments())->required(),
                         TextInput::make('class_requested')->label('درجہ مطلوب داخلہ')->required()->maxLength(120),                        FileUpload::make('photo')
                             ->label('تصویر')
                             ->image()

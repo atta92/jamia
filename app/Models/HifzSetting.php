@@ -16,6 +16,8 @@ class HifzSetting extends Model
         'page_title',
         'page_lead',
         'body',
+        'dars_nizami_heading',
+        'dars_nizami_body',
         'about_heading',
         'activities_heading',
         'cta_label',
@@ -47,6 +49,8 @@ class HifzSetting extends Model
             'page_title' => 'مدرسہ حفظ القرآن',
             'page_lead' => 'حفظ، تکرار اور تربیت - ایک مکمل ماحول',
             'body' => "الحمد للہ، ہمارے مدرسہ حفظ القرآن میں طلبہ کو منظم نظام کے تحت قرآن مجید حفظ کروایا جاتا ہے۔\n\nروزانہ سبق، دور، اور تسمیع کے ساتھ اخلاقی تربیت بھی دی جاتی ہے تاکہ طالبِ علم صرف حافظ نہ بنے بلکہ عامل بھی بنے۔",
+            'dars_nizami_heading' => 'شعبہ درس نظامی',
+            'dars_nizami_body' => static::defaultDarsNizamiBody(),
             'about_heading' => 'مدرسہ حفظ القرآن کے بارے میں',
             'activities_heading' => 'مدرسہ کی سرگرمیاں',
             'cta_label' => 'مزید دیکھیں',
@@ -60,6 +64,11 @@ class HifzSetting extends Model
             'counter_4_value' => '15+',
             'counter_4_label' => 'سال',
         ];
+    }
+
+    public static function defaultDarsNizamiBody(): string
+    {
+        return "درس نظامی کا آٹھ سالہ نصاب طلبہ کو عالمِ دین بنانے کے لیے ترتیب دیا گیا ہے، جس میں صرف و نحو، عربی ادب، فقہ، اصولِ فقہ، تفسیر اور حدیث کی تعلیم دی جاتی ہے۔\n\nفی الحال درجہ اولیٰ میں داخلے جاری ہیں، اگلے درجات کا آغاز آئندہ برسوں میں کیا جائے گا۔";
     }
 
     public static function current(): self

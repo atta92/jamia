@@ -54,6 +54,8 @@ class ManageHifzPage extends Page
             'page_title',
             'page_lead',
             'body',
+            'dars_nizami_heading',
+            'dars_nizami_body',
             'about_heading',
             'activities_heading',
             'cta_label',
@@ -141,6 +143,16 @@ class ManageHifzPage extends Page
                             ->rows(8)
                             ->columnSpanFull()
                             ->helperText('Separate paragraphs with a blank line.'),
+                        TextInput::make('dars_nizami_heading')
+                            ->label('Dars-e-Nizami heading')
+                            ->maxLength(255)
+                            ->placeholder('شعبہ درس نظامی')
+                            ->columnSpanFull(),
+                        Textarea::make('dars_nizami_body')
+                            ->label('Dars-e-Nizami description')
+                            ->rows(6)
+                            ->columnSpanFull()
+                            ->helperText('Shown beside the Hifz description. Separate paragraphs with a blank line.'),
                         TextInput::make('contact_cta_label')
                             ->label('Contact button label')
                             ->maxLength(150)
@@ -176,6 +188,8 @@ class ManageHifzPage extends Page
             'page_title' => $data['page_title'] ?? null,
             'page_lead' => $data['page_lead'] ?? null,
             'body' => $data['body'] ?? null,
+            'dars_nizami_heading' => $data['dars_nizami_heading'] ?? null,
+            'dars_nizami_body' => $data['dars_nizami_body'] ?? null,
             'about_heading' => $data['about_heading'] ?? null,
             'activities_heading' => $data['activities_heading'] ?? null,
             'cta_label' => $data['cta_label'] ?? null,

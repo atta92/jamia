@@ -7365,6 +7365,64 @@ a.site-footer__contact-value:hover {
     justify-content: center;
 }
 
+.hifz-about__grid {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.hifz-about__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid color-mix(in oklab, var(--color-teal-800) 12%, transparent);
+    border-radius: 1.25rem;
+    background: #fff;
+    padding: 1.75rem 1.35rem;
+    text-align: center;
+    box-shadow: 0 14px 36px -24px rgba(11, 107, 94, 0.35);
+}
+
+.hifz-about__icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 0.9rem;
+    border-radius: 0.9rem;
+    background: color-mix(in oklab, var(--color-teal-800) 8%, white);
+    color: var(--color-teal-800);
+}
+
+.hifz-about__icon svg {
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
+.hifz-about__title {
+    margin: 0 0 0.75rem;
+    color: var(--color-gold-600);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.hifz-about__text {
+    margin: 0 0 0.6rem;
+    color: var(--color-ink);
+    font-size: 1.08rem;
+    line-height: 2.1;
+}
+
+@media (min-width: 768px) {
+    .hifz-about__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hifz-about__card {
+        padding: 2.25rem 2rem;
+    }
+}
+
 .hifz-stats {
     position: relative;
     z-index: 1;
@@ -7608,8 +7666,7 @@ a.site-footer__contact-value:hover {
 }
 
 .adm__wrap {
-    max-width: 54rem;
-    margin-inline: auto;
+    width: 100%;
 }
 
 .adm-alert {
@@ -7803,6 +7860,216 @@ a.site-footer__contact-value:hover {
     font-size: 0.85rem;
 }
 
+/* Department choice cards */
+.adm-choices {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.adm-choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    border: 1.5px solid color-mix(in oklab, var(--color-teal-800) 16%, transparent);
+    border-radius: 0.95rem;
+    background: #fff;
+    padding: 0.95rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.adm-choice:hover {
+    border-color: color-mix(in oklab, var(--color-teal-800) 40%, transparent);
+}
+
+.adm-choice input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.adm-choice__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--color-teal-800) 8%, white);
+    color: var(--color-teal-800);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.adm-choice__icon svg {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.adm-choice__text {
+    display: grid;
+    flex: 1 1 auto;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.adm-choice__text strong {
+    color: var(--color-ink);
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+.adm-choice__text small {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.adm-choice__check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 1.5px solid color-mix(in oklab, var(--color-teal-800) 28%, transparent);
+    border-radius: 999px;
+    color: transparent;
+    transition: all 0.15s ease;
+}
+
+.adm-choice__check svg {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+
+.adm-choice:has(input:checked) {
+    border-color: var(--color-teal-800);
+    background: color-mix(in oklab, var(--color-teal-800) 5%, white);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-teal-800) 12%, transparent);
+}
+
+.adm-choice:has(input:checked) .adm-choice__icon {
+    background: var(--color-teal-800);
+    color: #fff;
+}
+
+.adm-choice:has(input:checked) .adm-choice__check {
+    border-color: var(--color-teal-800);
+    background: var(--color-teal-800);
+    color: #fff;
+}
+
+.adm-choice:has(input:focus-visible) {
+    outline: 2px solid var(--color-teal-800);
+    outline-offset: 2px;
+}
+
+/* Dars-e-Nizami darja picker */
+.adm-darjat {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.adm-darja {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1.5px solid color-mix(in oklab, var(--color-teal-800) 16%, transparent);
+    border-radius: 0.8rem;
+    background: #fff;
+    padding: 0.7rem 0.8rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.adm-darja:hover {
+    border-color: color-mix(in oklab, var(--color-teal-800) 40%, transparent);
+}
+
+.adm-darja input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.adm-darja__num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-teal-800) 8%, white);
+    color: var(--color-teal-800);
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.adm-darja__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--color-ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.adm-darja__tag {
+    flex: none;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-gold-600) 14%, white);
+    color: var(--color-gold-600);
+    padding: 0.05rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.adm-darja:has(input:checked) {
+    border-color: var(--color-teal-800);
+    background: color-mix(in oklab, var(--color-teal-800) 5%, white);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-teal-800) 12%, transparent);
+}
+
+.adm-darja:has(input:checked) .adm-darja__num {
+    background: var(--color-teal-800);
+    color: #fff;
+}
+
+.adm-darja:has(input:focus-visible) {
+    outline: 2px solid var(--color-teal-800);
+    outline-offset: 2px;
+}
+
+.adm-darja.is-closed {
+    cursor: not-allowed;
+    border-style: dashed;
+    background: color-mix(in oklab, var(--color-cream-50) 70%, white);
+}
+
+.adm-darja.is-closed:hover {
+    border-color: color-mix(in oklab, var(--color-teal-800) 16%, transparent);
+}
+
+.adm-darja.is-closed .adm-darja__num,
+.adm-darja.is-closed .adm-darja__label {
+    opacity: 0.45;
+}
+
+.adm-field__hint {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+.adm-field[hidden] {
+    display: none;
+}
+
 /* Photo upload */
 .adm-upload {
     position: relative;
@@ -7971,8 +8238,13 @@ a.site-footer__contact-value:hover {
         padding-inline: 2rem;
     }
 
-    .adm-grid {
+    .adm-grid,
+    .adm-choices {
         grid-template-columns: 1fr 1fr;
+    }
+
+    .adm-darjat {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .adm-field--full {
