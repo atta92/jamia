@@ -22,7 +22,7 @@
         @if ($hasHadith)
             @php
                 $sanadText = $dailyHadith->urdu_narrator ?: $dailyHadith->english_narrator;
-                $hadithDate = now();
+                $hadithDate = \App\Services\DailyHadithService::today();
                 $urduWeekdays = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
                 $urduMonths = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
                 $hadithWeekday = $urduWeekdays[(int) $hadithDate->dayOfWeek];
@@ -186,6 +186,36 @@
                             <path d="m6 9 6 6 6-6"/>
                         </svg>
                     </button>
+
+                    {{-- Copy text / save as 1000×1000 post image --}}
+                    <div class="hero-hadith-actions">
+                        <button type="button" class="hero-hadith-actions__btn" data-hadith-copy>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                            <span data-label>متن کاپی کریں</span>
+                        </button>
+                        <button type="button" class="hero-hadith-actions__btn hero-hadith-actions__btn--solid" data-hadith-image>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.5-3.5L8 21"/></svg>
+                            <span data-label>تصویر محفوظ کریں</span>
+                        </button>
+                    </div>
+
+                    @php
+                        $bookTitle = $dailyHadith->book?->titleUr() ?: ($dailyHadith->book?->book_name ?? '');
+                        $logoUrl = ! empty($site['logo']) ? asset('storage/'.$site['logo']) : asset('images/logo-calligraphy.jpg');
+                        $postData = [
+                            'heading' => $site['hero_hadith_heading'] ?: 'آج کی حدیثِ پاک',
+                            'urdu' => trim((string) $dailyHadith->hadith_urdu),
+                            'arabic' => trim((string) $dailyHadith->hadith_arabic),
+                            'reference' => trim($bookTitle.($dailyHadith->hadith_number ? ' · حدیث نمبر '.$dailyHadith->hadith_number : '')),
+                            'date' => $hadithWeekday.'، '.$hadithDay.' '.$hadithMonth.' '.$hadithYear,
+                            'hijri' => $hadithHijri ? $hadithHijri.' ہجری' : '',
+                            'site' => $site['name'] ?? config('site.name'),
+                            'url' => preg_replace('#^https?://#', '', rtrim(url('/'), '/')),
+                            'logo' => $logoUrl,
+                            'file' => 'hadith-'.$hadithDate->format('Y-m-d').'.png',
+                        ];
+                    @endphp
+                    <script type="application/json" id="daily-hadith-data">{!! json_encode($postData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
                 </div>
             </aside>
         @endif

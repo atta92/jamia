@@ -1,6 +1,24 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
 
+// Hadith "copy / save image" code is loaded only when a visitor clicks one of
+// the buttons, so it adds nothing to the landing page's initial download.
+const HADITH_BTN = '[data-hadith-copy], [data-hadith-image]';
+const prefetchHadithPost = (event) => {
+    if (event.target.closest?.(HADITH_BTN)) import('./hadith-post');
+};
+document.addEventListener('pointerover', prefetchHadithPost, { passive: true });
+document.addEventListener('touchstart', prefetchHadithPost, { passive: true });
+document.addEventListener('focusin', prefetchHadithPost);
+document.addEventListener('click', (event) => {
+    const btn = event.target.closest(HADITH_BTN);
+    if (!btn) return;
+    import('./hadith-post').then((m) => m.handleClick(btn));
+});
+window.hadithPost = {
+    preview: () => import('./hadith-post').then((m) => m.previewHadithPost()),
+};
+
 Alpine.data('hadithCard', (config = {}) => {
     const options = config || {};
 

@@ -8409,3 +8409,68 @@ a.site-footer__contact-value:hover {
         padding: 3rem 2.5rem 2.75rem;
     }
 }
+
+/* Hero hadith card: copy / save-image actions */
+.hero-hadith-actions {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    border-top: 1px solid rgba(11, 107, 94, 0.12);
+    padding: 0.65rem 1rem 0.8rem;
+}
+
+.hero-hadith-actions__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 0;
+    border: 1.5px solid #0b6b5e;
+    border-radius: 0.7rem;
+    background: #fff;
+    color: #0b6b5e;
+    padding: 0.45rem 0.6rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hero-hadith-actions__btn svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+}
+
+.hero-hadith-actions__btn:hover {
+    background: rgba(11, 107, 94, 0.08);
+}
+
+.hero-hadith-actions__btn--solid {
+    background: #0b6b5e;
+    color: #fff;
+}
+
+.hero-hadith-actions__btn--solid:hover {
+    background: #062e29;
+    border-color: #062e29;
+}
+
+.hero-hadith-actions__btn.is-busy {
+    cursor: progress;
+    opacity: 0.8;
+}
+
+@media (min-width: 640px) {
+    .hero-hadith-actions {
+        padding-inline: 1.25rem;
+    }
+
+    .hero-hadith-actions__btn {
+        font-size: 0.92rem;
+    }
+}

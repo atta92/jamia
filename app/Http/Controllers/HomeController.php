@@ -6,9 +6,9 @@ use App\Models\BlogPost;
 use App\Models\Event;
 use App\Models\FaizaENazar;
 use App\Models\GalleryItem;
-use App\Models\Hadith;
 use App\Models\HifzSetting;
 use App\Models\SiteSetting;
+use App\Services\DailyHadithService;
 use App\Services\PrayerTimesService;
 use Illuminate\View\View;
 
@@ -20,20 +20,7 @@ class HomeController extends Controller
         $site = $settings->toSiteArray();
         $prayer = $prayerTimes->forToday();
 
-        $dailyHadith = null;
-        if ($settings->show_daily_hadith) {
-            $dailyHadith = $settings->dailyHadith()
-                ->with('book')
-                ->first();
-
-            if (! $dailyHadith) {
-                $dailyHadith = Hadith::query()
-                    ->with('book')
-                    ->where('book_slug', 'sahih-bukhari')
-                    ->orderBy('id')
-                    ->first();
-            }
-        }
+        $dailyHadith = DailyHadithService::forHome($settings);
 
         $galleryItems = GalleryItem::query()
             ->forHome()

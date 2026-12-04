@@ -54,6 +54,7 @@ class ManageDailyHadith extends Page
 
         $this->form->fill([
             'show_daily_hadith' => $settings->show_daily_hadith,
+            'rotate_daily_hadith' => $settings->rotate_daily_hadith ?? true,
             'filter_book_id' => $hadith?->hadith_book_id,
             'filter_chapter_id' => $hadith?->hadith_chapter_id,
             'daily_hadith_id' => $settings->daily_hadith_id,
@@ -70,6 +71,27 @@ class ManageDailyHadith extends Page
                         Toggle::make('show_daily_hadith')
                             ->label('Show on hero')
                             ->default(true),
+
+                        Toggle::make('rotate_daily_hadith')
+                            ->label('Rotate automatically every day')
+                            ->helperText('On: a different hadith is shown each day (Pakistan time), picked from hadiths with a short Urdu text. Off: the hadith selected below is always shown.')
+                            ->default(true)
+                            ->live(),
+
+                        Placeholder::make('today_rotated')
+                            ->label("Today's rotated hadith")
+                            ->visible(fn (callable $get): bool => (bool) $get('rotate_daily_hadith'))
+                            ->content(function (): HtmlString {
+                                $hadith = \App\Services\DailyHadithService::rotatedForToday();
+                                if (! $hadith) {
+                                    return new HtmlString('<span class="text-gray-500">No eligible hadith found.</span>');
+                                }
+
+                                $book = e($hadith->book?->titleUr() ?: ($hadith->book?->book_name ?: $hadith->book_slug));
+                                $urdu = e(str($hadith->hadith_urdu ?: '')->stripTags()->limit(220));
+
+                                return new HtmlString('<div dir="rtl" style="line-height:1.7"><div style="font-weight:700">'.$book.' · حدیث نمبر '.e((string) $hadith->hadith_number).'</div><div>'.$urdu.'</div></div>');
+                            }),
 
                         Select::make('filter_book_id')
                             ->label('1. Book')
@@ -190,6 +212,7 @@ class ManageDailyHadith extends Page
 
         SiteSetting::current()->update([
             'show_daily_hadith' => (bool) ($data['show_daily_hadith'] ?? false),
+            'rotate_daily_hadith' => (bool) ($data['rotate_daily_hadith'] ?? false),
             'daily_hadith_id' => $data['daily_hadith_id'] ?? null,
         ]);
 

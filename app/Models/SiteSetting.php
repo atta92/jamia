@@ -34,6 +34,7 @@ class SiteSetting extends Model
         'hero_hadith_heading',
         'faiza_kicker',
         'daily_hadith_id',
+        'rotate_daily_hadith',
         'show_prayer_section',
         'prayer_kicker',
         'prayer_title',
@@ -68,6 +69,7 @@ class SiteSetting extends Model
     {
         return [
             'show_daily_hadith' => 'boolean',
+            'rotate_daily_hadith' => 'boolean',
             'show_muhtamim_message' => 'boolean',
             'show_durood_section' => 'boolean',
             'show_prayer_section' => 'boolean',
